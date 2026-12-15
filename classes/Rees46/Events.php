@@ -106,7 +106,10 @@
 						$order_data["seance"] = $_COOKIE["rees46_session_code"];
 						$order_data["segment"] = $_COOKIE["rees46_segment"];
 						$order_data["source"] = $_COOKIE["rees46_source"];
-						$order_data["stream"] = Options::getStream();
+						$stream = trim((string) Options::getStream());
+						if ($stream !== '') {
+							$order_data["stream"] = $stream;
+						}
 						$order_data["email"] = $user_data['email'];
 						$order_data["phone"] = $user_data['phone'];
 						$order_data["order_id"] = $order_id;
