@@ -102,14 +102,26 @@
 				if ($is_new) {
 					if (empty(array_intersect($user_groups, $available_groups))) {
 						$order_data["event"] = "purchase";
-						$order_data["did"] = $_COOKIE["rees46_device_id"];
-						$order_data["seance"] = $_COOKIE["rees46_session_code"];
-						$order_data["segment"] = $_COOKIE["rees46_segment"];
-						$order_data["source"] = $_COOKIE["rees46_source"];
+
+						$cookie_map = [
+							"did" => "rees46_device_id",
+							"seance" => "rees46_session_code",
+							"segment" => "rees46_segment",
+							"source" => "rees46_source",
+						];
+						foreach ($cookie_map as $param => $cookie) {
+							$value = $_COOKIE[$cookie] ?? null;
+
+							if (is_string($value) && trim($value) !== '') {
+								$order_data[$param] = $value;
+							}
+						}
+
 						$stream = trim((string) Options::getStream());
 						if ($stream !== '') {
 							$order_data["stream"] = $stream;
 						}
+
 						$order_data["email"] = $user_data['email'];
 						$order_data["phone"] = $user_data['phone'];
 						$order_data["order_id"] = $order_id;
